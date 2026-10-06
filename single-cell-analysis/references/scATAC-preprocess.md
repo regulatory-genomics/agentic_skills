@@ -30,7 +30,7 @@ Notes:
 
 ## Quality control
 
-First compute the TSS enrichment (TSSe): sc.metrics.tsse(adata, sc.genome.hg38).
+First compute the TSS enrichment (TSSe): sc.metrics.tsse(adata, sc.genome.hg38). Generate the plot using `sc.pl.tsse`.
 
 Then use the following code snippet to compute median TSSe and median n_fragment:
 
@@ -54,11 +54,11 @@ median_n_fragment, median_tsse = obs.filter(
 
 ### Determine the n_fragment threshold
 
-- If median_n_fragment > 10,000, set n_fragment >= 5000. Otherwise, set n_fragment >= 1000.
+- If median_n_fragment > 10000, set n_fragment >= 5000. Otherwise, set n_fragment >= 1000.
 
 ### Cell filtering
 
-Use: sc.pp.filter_cells(adata, min_counts=n_fragment_cutoff, min_tsse=tsse_cutoff, max_counts=100000).
+Use: sc.pp.filter_cells(adata, {"n_fragment": (n_fragment_cutoff, 100000), "tsse": (tsse_cutoff, None)}).
 
 ## Create tiling matrix
 

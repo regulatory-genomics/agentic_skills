@@ -22,18 +22,16 @@ Use this workflow for analyzing each single data file (from one experiment).
 2. Perform appropriate preprocessing, such as qc and cell filtering, to input data if needed.
 3. Perform dimension reduction.
 4. Construct nearest neighbor graph using low-dimensional embedding and perform clustering.
-5. Visualize the result.
 
 ## Multi-file workflow
 
 Use this workflow if multiple files (from multiple experiments) need to be analyzed together.
 
-1. Analyze each file independently in parallel following Step 1-2 of `Single-file workflow`. 
+1. Analyze each file independently following Step 1-2 of `Single-file workflow`. Most of the preprocessing functions can process multiple files in parallel. Feed a list of input files to those functions when appropriate.
 2. Construct AnnDataSet using all h5ad files from the previous step.
 3. Redo feature selection as AnnDataSet does not carry previously selected features.
 4. Perform dimension reduction.
 5. Construct nearest neighbor graph using low-dimensional embedding and perform clustering.
-6. Visualize the result.
 
 ## Routing: which document to read
 
@@ -44,7 +42,7 @@ this skill's base directory.
 
 | Task | Read |
 | --- | --- |
-| scATAC-seq preprocessing workflow | references/scATAC-preprocessing.md |
+| scATAC-seq preprocessing workflow | references/scATAC-preprocess.md |
 | scATAC-seq dimension reduction | references/scATAC-dimension-reduction.md |
 | Cell clustering | references/clustering.md |
 | Creating AnnDataSet | references/AnnDataSet.md |

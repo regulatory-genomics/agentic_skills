@@ -1,7 +1,7 @@
 ---
 name: single-cell-genomics-data-analysis
 description: |
-  Local scATLAS pipeline to analyze single-cell genomic dataset such as RNA-seq, ATAC-seq, and multiome data.
+  Local scATLAS pipeline to analyze single-cell genomic dataset such as RNA-seq, ATAC-seq, HiC, and multiome data.
 license: MIT
 metadata:
   author: "Kai Zhang <zhangkai33@westlake.edu.cn>"
@@ -43,7 +43,8 @@ this skill's base directory.
 | Task | Read |
 | --- | --- |
 | scATAC-seq preprocessing workflow | references/scATAC-preprocess.md |
-| scATAC-seq dimension reduction | references/scATAC-dimension-reduction.md |
+| scATAC-seq or scHiC dimension reduction | references/scATAC-dimension-reduction.md |
+| scHiC preprocessing workflow | references/scHiC-preprocess.md |
 | Cell clustering | references/clustering.md |
 | Creating AnnDataSet | references/AnnDataSet.md |
 

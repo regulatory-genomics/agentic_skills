@@ -25,7 +25,7 @@ adata = sc.pp.import_fragments(
 Notes:
 
 - chrom_sizes: ask for the genome assembly information if you don't have it.
-- sorted_by_barcode: take a quick look to find out if the fragment file has been sorted. If not, set this argument to False.
+- sorted_by_barcode: take a small sample (e.g., 1 million lines) of the file to determine if the fragment file has been sorted. If not, set this argument to False. If you're uncertain, just set it to True. The program will raise an error if it is not sorted.
 - The function returned a scatlas's anndata object (different from the one from the python anndata package).
 
 ## Quality control

@@ -42,6 +42,7 @@ this skill's base directory.
 
 | Task | Read |
 | --- | --- |
+| scRNA-seq preprocessing workflow | references/scRNA-preprocess.md |
 | scATAC-seq preprocessing workflow | references/scATAC-preprocess.md |
 | scATAC-seq or scHiC dimension reduction | references/scATAC-dimension-reduction.md |
 | scHiC preprocessing workflow | references/scHiC-preprocess.md |

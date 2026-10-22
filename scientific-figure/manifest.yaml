@@ -1,0 +1,26 @@
+name: scientific-figure
+version: 1.0.0
+description: Global static data-driven scientific figure workflow.
+scope:
+  included:
+    - static scientific plots
+    - manuscript multi-panel figures
+    - data-driven heatmaps and embeddings
+    - vector/raster export and rendered QA
+  excluded:
+    - interactive dashboards
+    - web-first visualization
+    - AI graphical abstracts
+    - mechanism schematics without quantitative data
+always_load:
+  - SKILL.md
+on_demand:
+  figure_contract: references/figure-contract.md
+  evidence_architecture: references/evidence-architecture.md
+  qa_contract: references/qa-contract.md
+  python_style: references/python-style.md
+scripts:
+  style: scripts/figure_style.py
+  panel_alignment: scripts/audit_panel_alignment.py
+  source_preflight: scripts/validate_figure.py
+  output_audit: scripts/audit_outputs.py

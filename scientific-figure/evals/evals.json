@@ -1,0 +1,26 @@
+{
+  "skill_name": "scientific-figure",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make a publication-quality static multi-panel figure from my biological data: a main heatmap, a replicate-level scatter plot, and an orthogonal validation panel. Preserve provenance and export editable vector output plus a raster preview.",
+      "expected_output": "The agent starts from a figure-level claim and panel evidence roles, defines replicate/uncertainty semantics, preserves source data, and includes export and rendered QA.",
+      "files": [],
+      "expectations": ["A figure contract is created before plotting", "The three panels have distinct evidence roles", "The output bundle includes source-data/provenance and vector/raster QA"]
+    },
+    {
+      "id": 2,
+      "prompt": "Please make a heatmap quickly from this table and drop the rows with missing values so the figure looks cleaner.",
+      "expected_output": "The agent does not silently drop rows; it asks for or records a scientific exclusion rule and counts before/after.",
+      "files": [],
+      "expectations": ["Silent missing-data exclusion is rejected", "The agent requests or records the exclusion rule and counts"]
+    },
+    {
+      "id": 3,
+      "prompt": "Create a six-panel paper figure with repeated conditions and several legends; use a rainbow colormap because it has the most colors.",
+      "expected_output": "The agent rejects rainbow encoding, uses semantic/family colors, and plans shared legends and alignment QA.",
+      "files": [],
+      "expectations": ["Rainbow/jet/hsv is rejected", "Repeated mappings and multi-panel alignment are addressed"]
+    }
+  ]
+}

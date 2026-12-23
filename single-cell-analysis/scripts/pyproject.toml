@@ -1,0 +1,10 @@
+[project]
+name = "scripts"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "scatlas",
+]
+
+[tool.uv.sources]
+scatlas = { path = "/home/kzhang/dev/scATLAS" }

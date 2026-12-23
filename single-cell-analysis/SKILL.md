@@ -11,7 +11,10 @@ metadata:
 
 ## Instructions
 
-Use the [scatlas](https://github.com/regulatory-genomics/scATLAS) package to perform analysis on single-cell genomc datasets. Import the package using `import scatlas as sc`.
+This skill uses the `scatlas` package to perform analysis on single-cell genomc datasets. 
+The `scatlas` package and its dependencies is installed in the virtual environment in the "scripts" directory (relative to this skill's base directory).
+
+You should import the package using `import scatlas as sc`.
 Save the scripts for reproducibility.
 
 ## Single-file workflow
@@ -47,6 +50,7 @@ this skill's base directory.
 | scATAC-seq or scHiC dimension reduction | references/scATAC-dimension-reduction.md |
 | scHiC preprocessing workflow | references/scHiC-preprocess.md |
 | Cell clustering | references/clustering.md |
+| Cell integration / label transfer | references/integration.md |
 | Creating AnnDataSet | references/AnnDataSet.md |
 
 ## Output Structure

@@ -18,8 +18,8 @@ backed h5ad file:
 adata = sc.read_mtx("counts.mtx", file="data.h5ad")
 ```
 
-If the data is already an h5ad file, use `sc.read("data.h5ad")` instead.
-Use `sc.read_dataset` to open an `AnnDataSet` object.
+If the data is already an h5ad file, COPY the h5ad file to the result directory (VERY IMPORTANT!) and then
+use `sc.read("data.h5ad")` instead. Use `sc.read_dataset` to open an `AnnDataSet` object.
 
 For multiome data, build the gene activity matrix from the fragment file of the
 ATAC side (see `references/scATAC-preprocess.md` for the fragment import step):
@@ -50,13 +50,19 @@ for chunk, start, end in adata.X.chunked(1000):
 adata.obs = pl.DataFrame({"n_genes": n_genes, "n_counts": n_counts})
 ```
 
-The chunked iteration keeps memory usage low for large datasets.
+If the majority of cells has `n_genes < 20` (empty droplets), then perform cell calling first using:
 
-Then compute the median `n_genes` and median `n_counts`:
+```
+sc.pp.call_cells(adata, use_rep='n_counts', inplace=True)
+```
+
+Then compute the median `n_genes` and median `n_counts` using:
 
 ```
 obs = adata.obs[:]
-median_n_genes, median_n_counts = obs.select(
+median_n_genes, median_n_counts = obs.filter(
+    pl.col("n_genes") > 20
+).select(
     pl.col("n_genes").median().alias("median_n_genes"),
     pl.col("n_counts").median().alias("median_n_counts"),
 ).row(0)
@@ -94,12 +100,26 @@ Notes:
   (`vst_mean`, `vst_variance`, `vst_variance_expected`,
   `vst_variance_standardized`), the boolean selection (`selected`), and the
   1-based rank (`highly_variable_rank`) are stored in `.var`.
-- `n_features=2000` is a good default; use 3000-5000 for large, complex
-  tissues. `loess_span` (0.3) and `clip_max` (auto: `sqrt(n_cells)`) rarely
+- `n_features=2000` is a good default; use 3000 for atlas scale 
+  data (> 1 million post-QC cells). `loess_span` (0.3) and `clip_max` (auto: `sqrt(n_cells)`) rarely
   need adjustment.
 - If multiple datasets are merged into an `AnnDataSet` (see
   `references/AnnDataSet.md`), feature selection must be redone on the merged
   object, as it does not carry previously selected features.
+
+## Normalzation
+
+First save raw counts:
+
+```
+adata.layers['counts'] = adata.X[:]
+```
+
+Perform normalization and log1p transformation:
+
+```
+sc.pp.normalize_total(adata, log1p=True)
+```
 
 ## Remove doublets
 

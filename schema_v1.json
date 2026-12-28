@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.com/schemas/skills.v1.json",
+  "$id": "https://raw.githubusercontent.com/regulatory-genomics/agentic_skills/refs/heads/main/schema_v1.json",
   "title": "skills.json Manifest Schema (v1)",
   "description": "Manifest format for referencing AI/agent skills hosted in Git repository subdirectories or local paths.",
   "type": "object",

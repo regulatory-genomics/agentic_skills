@@ -5,11 +5,18 @@
     "dest": ".agents/skills"
   },
   "skills": {
+    "scATLAS": {
+      "source": "https://github.com/regulatory-genomics/scATLAS.git",
+      "path": "skills/scATLAS",
+      "ref": "main"
+    },
+
     "seqarc": {
       "source": "https://github.com/regulatory-genomics/seqarc.git",
       "path": "skills/seqarc",
       "ref": "v0.2.0"
     },
+
     "precellar": {
       "source": "https://github.com/regulatory-genomics/precellar.git",
       "path": "skills/precellar-usage",

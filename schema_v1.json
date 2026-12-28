@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/skills.v1.json",
+  "title": "skills.json Manifest Schema (v1)",
+  "description": "Manifest format for referencing AI/agent skills hosted in Git repository subdirectories or local paths.",
+  "type": "object",
+  "required": ["version", "skills"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional URL pointing to this JSON Schema."
+    },
+    "version": {
+      "type": "string",
+      "const": "1",
+      "description": "Specification version. Must be \"1\"."
+    },
+    "defaults": {
+      "type": "object",
+      "description": "Default configuration values applied to all skill entries.",
+      "additionalProperties": false,
+      "properties": {
+        "dest": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Default base directory where skills are installed (e.g., \".agents/skills\")."
+        }
+      }
+    },
+    "skills": {
+      "type": "object",
+      "description": "Map of unique skill names to skill definitions (object form or git+ shorthand URI).",
+      "minProperties": 0,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/skillEntry"
+      }
+    }
+  },
+  "$defs": {
+    "skillEntry": {
+      "description": "A skill defined either as a shorthand git+ URI string, a remote Git object, or a local path object.",
+      "oneOf": [
+        { "$ref": "#/$defs/shorthandUri" },
+        { "$ref": "#/$defs/gitSkill" },
+        { "$ref": "#/$defs/localSkill" }
+      ]
+    },
+    "shorthandUri": {
+      "type": "string",
+      "description": "Shorthand URI in the form git+<repo-url>[//<subpath>][?ref=<branch|tag|sha>].",
+      "pattern": "^git\\+(https?|ssh)://[^?#]+?(//[^?#]+)?(\\?ref=[^#]+)?$"
+    },
+    "gitSkill": {
+      "type": "object",
+      "description": "A skill fetched from a remote Git repository.",
+      "required": ["source"],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(https?://|ssh://|git@).+",
+          "description": "Cloneable Git URL (HTTPS, SSH, or SCP-style git@host:org/repo.git)."
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*\\.\\.).*",
+          "description": "Relative subdirectory path inside the remote repository (no leading slash or '..')."
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Git branch, tag, or commit SHA."
+        },
+        "dest": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Custom local destination path overriding defaults.dest/<skill-name>."
+        }
+      }
+    },
+    "localSkill": {
+      "type": "object",
+      "description": "A skill referenced from a local filesystem path (for development).",
+      "required": ["local"],
+      "additionalProperties": false,
+      "properties": {
+        "local": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Relative or absolute path to a local skill directory."
+        },
+        "dest": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Custom local destination path overriding defaults.dest/<skill-name>."
+        }
+      }
+    }
+  }
+}

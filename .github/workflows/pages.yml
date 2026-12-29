@@ -26,7 +26,7 @@ jobs:
         run: |
           base="${CUSTOM_BASE:-https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/}"
           echo "SITE_URL=${base%/}/" >> "$GITHUB_ENV"
-      - uses: regulatory-genomics/skills-site@e5123d9deecee47436d896a8827f7b90c09bf785
+      - uses: regulatory-genomics/skills-site@694393e75273974e98988f49bb8b07c84e1aee60
         with:
           source: .
           base-url: ${{ env.SITE_URL }}

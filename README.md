@@ -1,8 +1,14 @@
 # Agentic Skills
 
-[Browse the directory](https://lab.kaizhang.org/skills-site/) · [Discovery index](https://lab.kaizhang.org/skills-site/.well-known/agent-skills/index.json) · [Source notes](docs/sources.md)
+[Browse the directory](https://lab.kaizhang.org/skills-site/) · [Source notes](docs/sources.md)
 
-Use the writing skill to revise a paper, `precellar-usage` to work with sequencing library configurations, or `skm` to help your agent find and manage skills. Choose one installer per skill and run it in your project.
+Use `research-paper-writing` to revise a paper, `precellar-usage` to configure sequencing libraries, or `skm` to help your agent find and manage skills.
+
+Each skill follows the open [Agent Skills specification](https://agentskills.io/specification). A `SKILL.md` file gives the skill a name, describes when to use it, and tells the agent what to do. Supporting files travel with the skill.
+
+The directory uses the same **Agent Skills Discovery 0.2.0** schema as [Cloudflare](https://developers.cloudflare.com/.well-known/agent-skills/index.json) for its [`.well-known/agent-skills/index.json`](https://lab.kaizhang.org/skills-site/.well-known/agent-skills/index.json). Both Vercel `skills` and `skm` read this index to find skills and verify downloads against their SHA-256 digests.
+
+Choose one installer per skill and run it in your project.
 
 ## Install with Vercel skills
 
@@ -45,20 +51,3 @@ skm add --git https://github.com/regulatory-genomics/agentic_skills.git --path r
 ```
 
 For agent-assisted discovery, install the [skm entry skill](skm/SKILL.md) with `npx skills@1.13.0 add regulatory-genomics/agentic_skills --skill skm`. It supplies instructions for using the CLI. Try asking: “Find a skill for editing my abstract and try it without installing it.” [Client compatibility](docs/compatibility.md).
-
-## Local preview
-
-With the `skills-site` checkout next to this repository, run `python3 scripts/local_preview.py`. Open `http://127.0.0.1:47822/` or try `skm-next search writing --index http://127.0.0.1:47822/`. If you already have the legacy `skm`, use `skm-next` for the new client commands displayed on the site.
-
-## Publish a collection
-
-Add `<id>/SKILL.md` at the root with a matching lowercase name, a short description, and any supporting files in that folder. Add external repositories in `plugins.json` by HTTPS Git source, relative folder, and full commit. No need to maintain the website or discovery JSON by hand. The `skm` entry receives the site's base at build time.
-
-For a local preview from a checkout of skills-site, point `COLLECTION` at the full path of this repository:
-
-```sh
-uv run --frozen python -m skills_site build --source "$COLLECTION" --out dist --base-url http://127.0.0.1:8000/ --skm
-python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
-```
-
-[Source review](docs/sources.md) · [Release and rollback](docs/release.md). The site base can be a project-prefixed URL. Domain-root discovery requires an independent origin.

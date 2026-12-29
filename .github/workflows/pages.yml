@@ -1,0 +1,105 @@
+name: Skills directory
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      rollback:
+        description: Earlier pages-data commit SHA to restore (optional)
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: skills-site-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - name: Select site base
+        env:
+          CUSTOM_BASE: ${{ vars.SKILLS_BASE_URL }}
+        run: |
+          base="${CUSTOM_BASE:-https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/}"
+          echo "SITE_URL=${base%/}/" >> "$GITHUB_ENV"
+      - uses: regulatory-genomics/skills-site@e5123d9deecee47436d896a8827f7b90c09bf785
+        with:
+          source: .
+          base-url: ${{ env.SITE_URL }}
+          output: dist
+          skm: 'true'
+      - run: python3 -m unittest discover -s tests
+      - run: python3 scripts/review.py dist
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: preview
+          path: dist/
+          include-hidden-files: true
+  prepare:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: preview
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    outputs:
+      base: ${{ steps.history.outputs.base }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {fetch-depth: 0}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with: {name: preview, path: dist}
+      - id: history
+        env:
+          ROLLBACK: ${{ inputs.rollback }}
+          CUSTOM_BASE: ${{ vars.SKILLS_BASE_URL }}
+        run: |
+          set -euo pipefail
+          base="${CUSTOM_BASE:-https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/}"
+          echo "base=${base%/}/" >> "$GITHUB_OUTPUT"
+          mkdir previous
+          if git show-ref --quiet refs/remotes/origin/pages-data; then
+            git archive origin/pages-data | tar -x -C previous
+          fi
+          if [[ -n "$ROLLBACK" ]]; then
+            [[ "$ROLLBACK" =~ ^[a-f0-9]{40}$ ]]
+            git merge-base --is-ancestor "$ROLLBACK" origin/pages-data
+            mv dist preview
+            mkdir dist
+            git archive "$ROLLBACK" | tar -x -C dist
+          else
+            python3 scripts/review.py dist --check
+          fi
+          python3 scripts/history.py dist previous "${ROLLBACK:-$GITHUB_SHA}"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/site.index"
+          git --work-tree="$PWD/dist" read-tree --empty
+          (cd dist && git --git-dir="$GITHUB_WORKSPACE/.git" --work-tree="$PWD" add -f -A .)
+          parent=()
+          if git show-ref --quiet refs/remotes/origin/pages-data; then parent=(-p origin/pages-data); fi
+          commit=$(git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit-tree "$(git write-tree)" "${parent[@]}" -m "Publish ${ROLLBACK:-$GITHUB_SHA}")
+          git push origin "$commit:refs/heads/pages-data"
+          echo "Published data commit: $commit" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: dist
+          include-hidden-files: true
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions: {pages: write, id-token: write}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: '24'}
+      - env:
+          SITE_URL: ${{ needs.prepare.outputs.base }}
+        run: |
+          curl --fail --show-error --silent "${SITE_URL}.well-known/agent-skills/index.json" > index.json
+          python3 -c 'import json; assert json.load(open("index.json"))["skills"]'
+          npx --yes skills@1.13.0 add "$SITE_URL" --list

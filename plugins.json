@@ -1,26 +1,11 @@
 {
-  "$schema": "https://raw.githubusercontent.com/regulatory-genomics/agentic_skills/refs/heads/main/schema_v1.json",
+  "$schema": "./schema_v1.json",
   "version": "1",
-  "defaults": {
-    "dest": ".agents/skills"
-  },
   "skills": {
-    "scATLAS": {
-      "source": "https://github.com/regulatory-genomics/scATLAS.git",
-      "path": "skills/scATLAS",
-      "ref": "main"
-    },
-
-    "seqarc": {
-      "source": "https://github.com/regulatory-genomics/seqarc.git",
-      "path": "skills/seqarc",
-      "ref": "v0.2.0"
-    },
-
     "precellar": {
       "source": "https://github.com/regulatory-genomics/precellar.git",
       "path": "skills/precellar-usage",
-      "ref": "v0.6.0"
+      "ref": "b33ee4424213d99e0a1ca8ceec496a705aca55c5"
     }
   }
 }

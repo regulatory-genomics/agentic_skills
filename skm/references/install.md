@@ -1,0 +1,3 @@
+The entry contains instructions only. For a one-off lookup use `npx skills@1.13.0 add BASE --list`. To try one item use `npx skills@1.13.0 use BASE --skill ID` and read the returned prompt. Use `npx skills@1.13.0 add BASE --skill ID` for explicit installation. Replace BASE with the quoted index value in `index.json`. The external installer uses its own lock format. Keep one manager per target.
+
+For reproducible project installs, use the [skm client](https://github.com/regulatory-genomics/skm). Verify the release checksum before installing. Select `skm-next` if a different `skm` already exists. Never install or upgrade the binary without the user's request.
